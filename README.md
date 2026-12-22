@@ -1,6 +1,8 @@
 # Araba Sözlüğü
 
-Arabanın parçalarını çizimlerle anlatan, Türkçe ve İngilizce bir sözlük. Kurulum gerektirmez: `index.html` dosyasını tarayıcıda açmak yeterli.
+Arabanın parçalarını çizimlerle anlatan, Türkçe ve İngilizce bir sözlük. Site: https://koksal4071.github.io/araba-sozlugu/
+
+Kurulum gerektirmez: `index.html` dosyasını tarayıcıda açmak yeterli.
 
 ## İçindekiler
 
@@ -13,6 +15,7 @@ Arabanın parçalarını çizimlerle anlatan, Türkçe ve İngilizce bir sözlü
 - "Arızayı bul" oyunu: 12 müşteri, 12 arıza
 - Günlük test ve usta dili sözlüğü
 - TR / EN dil seçimi
+- Her parça için iki dilde ayrı sayfa
 
 ## Dosyalar
 
@@ -26,6 +29,10 @@ Arabanın parçalarını çizimlerle anlatan, Türkçe ve İngilizce bir sözlü
 | `js/dil.js` | Dil değiştirme |
 | `js/oyun.js` | Arızayı bul oyunu |
 | `js/motor.js` | Motor animasyonu ve başlatma |
+| `js/sayfalar.js` | Parçaların İngilizce sayfa adları |
+| `parca/`, `en/parts/` | Her parçanın kendi sayfası (Türkçe, İngilizce) |
+| `img/` | Paylaşım önizleme görselleri |
+| `sitemap.xml` | Arama motorları için sayfa listesi |
 
 `js` dosyaları birbirine bağlıdır, `index.html` içindeki sırayla yüklenmelidir.
 

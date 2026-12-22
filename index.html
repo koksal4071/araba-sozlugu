@@ -2,6 +2,9 @@
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Araba sözlüğü</title>
 <meta name="description" content="Türkçe resimli araba sözlüğü: 119 parça, gösterge lambaları, usta dili ve günlük test.">
+<link rel="canonical" href="https://koksal4071.github.io/araba-sozlugu/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Araba Sözlüğü"><meta property="og:title" content="Araba Sözlüğü"><meta property="og:url" content="https://koksal4071.github.io/araba-sozlugu/">
+<meta property="og:description" content="Türkçe ve İngilizce resimli araba sözlüğü: 119 parça, arıza rehberi, gösterge lambaları ve oyun."><meta property="og:image" content="https://koksal4071.github.io/araba-sozlugu/img/tr/turbo.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="css/style.css">
 </head>
@@ -39,7 +42,7 @@
 
 <main>
 <section id="ozet"><div class="w"><form id="hizli"><label for="hq">Terim, parça veya arıza kodu ara</label><div><input id="hq" type="search" placeholder="Örnek: turbo, segman, P0299" autocomplete="off"><button type="submit">Ara</button></div></form>
-<div id="raf"></div><h2>Parçalar</h2><div id="icin"></div><h2>Yardımcı sayfalar</h2><ul class="arac2"><li><a href="#vaka">Arızayı bul</a><p>Müşteri geldi, suçlu parçayı bul.</p></li><li><a href="#test">Kendini dene</a><p>Her gün yeni 10 soru.</p></li><li><a href="#rehber">Arıza rehberi</a><p>Şikâyetten nedene, sırayla kontrol.</p></li><li><a href="#lambalar">Gösterge lambaları</a><p>Hangisi yanınca durulur?</p></li><li><a href="#hesap">Hesaplayıcılar</a><p>Lastik, kablo, şarj, yakıt, birim.</p></li><li><a href="#usta">Usta dili</a><p>Sanayide duyulan sözlerin anlamı.</p></li></ul></div></section>
+<div id="raf"></div><h2>Parçalar</h2><div id="icin"></div><h2>Yardımcı sayfalar</h2><ul class="arac2"><li data-tr><a data-syf="" href="parca/index.html">Bütün parçalar, A-Z</a><p data-syfp>Her parça ayrı sayfada, paylaşması kolay.</p></li><li><a href="#vaka">Arızayı bul</a><p>Müşteri geldi, suçlu parçayı bul.</p></li><li><a href="#test">Kendini dene</a><p>Her gün yeni 10 soru.</p></li><li><a href="#rehber">Arıza rehberi</a><p>Şikâyetten nedene, sırayla kontrol.</p></li><li><a href="#lambalar">Gösterge lambaları</a><p>Hangisi yanınca durulur?</p></li><li><a href="#hesap">Hesaplayıcılar</a><p>Lastik, kablo, şarj, yakıt, birim.</p></li><li><a href="#usta">Usta dili</a><p>Sanayide duyulan sözlerin anlamı.</p></li></ul></div></section>
 <section id="vaka" data-tr><div class="w" id="vakac"></div></section>
 <section id="test"><div class="w"><h2>Kendini dene</h2><div id="kur"><div id="modlar"></div><p id="acik"></p><label id="tbk">Bölüm<select id="tb"></select></label><button type="button" class="ana" id="git">Başla</button></div><div id="oyun" hidden></div></div></section>
 <section class="find w" id="ara"><h2>Ara</h2><label for="q">Terim, parça veya arıza kodu ara</label>
@@ -70,6 +73,7 @@
 <p class="w dip">Genel bilgi içindir. Onarımda aracın kendi servis kitabı esas alınır.</p>
 
 <script src="js/kartlar.js"></script>
+<script src="js/sayfalar.js"></script>
 <script src="js/uygulama.js"></script>
 <script src="js/ingilizce.js"></script>
 <script src="js/dil.js"></script>

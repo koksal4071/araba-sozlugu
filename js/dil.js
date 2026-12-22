@@ -35,13 +35,16 @@ const goz=new MutationObserver(l=>{l.forEach(m=>m.type=='characterData'?yaziCev(
 const gozle=()=>goz.observe(document.body,{childList:true,subtree:true,characterData:true});
 /* uzun İngilizce etiket çizimin dışına taşarsa içeri kaydırılır */
 const sigdir=()=>requestAnimationFrame(()=>document.querySelectorAll('.pic svg').forEach(v=>{const r=v.getBoundingClientRect();if(!r.width)return;v.querySelectorAll('text').forEach(t=>{t.removeAttribute('dx');if(dil!='en')return;const q=t.getBoundingClientRect(),k=300/r.width,s=q.left<r.left+4?r.left+4-q.left:q.right>r.right-4?r.right-4-q.right:0;if(q.width&&s)t.setAttribute('dx',s*k)})}));
+/* her parçanın kendi sayfası: parca/ad.html ve en/parts/name.html */
+const sayfaBag=()=>document.querySelectorAll('[data-syf]').forEach(a=>{const i=a.dataset.syf,en=dil=='en';a.href=en?`en/parts/${i?sayfaEn[i]:'index'}.html`:`parca/${i||'index'}.html`;a.textContent=en?(i?'Page for this part':'All parts, A to Z'):i?'Parçanın sayfası':'Bütün parçalar, A-Z';const p=a.parentNode.querySelector('[data-syfp]');if(p)p.textContent=en?'One page per part, easy to share.':'Her parça ayrı sayfada, paylaşması kolay.'});
 const dilKoy=v=>{if(v==dil)return;goz.disconnect();dil=v;const en=v=='en';document.documentElement.lang=v;document.title=en?'Car dictionary':'Araba sözlüğü';
  $('dil').textContent=en?'TR':'EN';$('dil').setAttribute('aria-label',en?'Türkçeye geç':'Switch to English');$('dil').lang=en?'tr':'en';
  $('ktr').hidden=en;$('ken').hidden=!en;
  d.forEach(x=>{const e=$(x[0]).querySelector('.en');e.textContent=en?x[2]:x[3];e.lang=en?'tr':'en'});
  hesap.forEach(hesapla);vakaCiz();
  if(en){agac(document.body);gozle()}else{const w=document.createTreeWalker(document.body,5);let n;while(n=w.nextNode()){if(n.nodeType==3){const o=asil.get(n);if(o&&o[1]===n.data)n.data=o[0];asil.delete(n)}else NIT.forEach(a=>{const k='o'+a.replace('-','');if(n.dataset[k]){n.setAttribute(a,n.dataset[k]);delete n.dataset[k]}})}}
- hafiza.set('dil',v);sigdir()};
+ hafiza.set('dil',v);sayfaBag();sigdir()};
+sayfaBag();
 $('dil').onclick=()=>dilKoy(dil=='tr'?'en':'tr');
 d.forEach((x,i)=>idx[i]+=' '+norm(enK[x[0]].join(' ')+' '+adEn(x)));
 $('kyok').textContent='Cards without a source yet: '+d.filter(x=>!kay(x[0])).map(adEn).join(', ')+'.';

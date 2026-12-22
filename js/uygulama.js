@@ -120,7 +120,7 @@ let kayit=liste('kayit'),bakilan=liste('bakilan');
 const cip=i=>`<a href="#${i}">${kd[i][2]}</a>`;
 const rafCiz=()=>{$('raf').innerHTML=[['Kaydettiklerin',kayit],['Son baktıkların',bakilan]].filter(r=>r[1].length).map(r=>`<p><b>${r[0]}:</b> ${r[1].map(cip).join(', ')}</p>`).join('');document.querySelectorAll('.kyt').forEach(b=>{const v=kayit.includes(b.dataset.i);b.setAttribute('aria-pressed',v);b.textContent=v?'Kaydedildi':'Kaydet'})};
 d.forEach(x=>{const a=$(x[0]),h=a.querySelector('h4');h.innerHTML=`<a href="#${x[0]}">${x[2]}</a>`;
- a.querySelector('.ayr').insertAdjacentHTML('beforeend',`${bag[x[0]]?`<p class="ilg"><b>İlgili:</b> ${[...bag[x[0]]].map(cip).join(', ')}</p>`:''}<div class="arac"><button type="button" class="kyt" data-i="${x[0]}">Kaydet</button><button type="button" class="kpy" data-i="${x[0]}">Özeti kopyala</button></div>`)});
+ a.querySelector('.ayr').insertAdjacentHTML('beforeend',`${bag[x[0]]?`<p class="ilg"><b>İlgili:</b> ${[...bag[x[0]]].map(cip).join(', ')}</p>`:''}<div class="arac"><button type="button" class="kyt" data-i="${x[0]}">Kaydet</button><button type="button" class="kpy" data-i="${x[0]}">Özeti kopyala</button><a data-tr data-syf="${x[0]}"></a></div>`)});
 const duz=t=>{const e=document.createElement('p');e.innerHTML=t;return e.textContent};
 $('list').addEventListener('click',async e=>{const b=e.target.closest('.arac button');if(!b)return;const x=kd[b.dataset.i];
  if(b.className=='kyt'){kayit=kayit.includes(x[0])?kayit.filter(i=>i!=x[0]):[x[0],...kayit];hafiza.set('kayit',kayit);rafCiz();return}

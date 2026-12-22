@@ -98,3 +98,5 @@ body[data-p=bolum] .bar{display:none}body[data-p=bolum] .chap{margin-top:0}
 /* Kaynaklar */
 footer{padding-block:34px}footer h2{font-size:28px}
 footer ol{margin:14px 0 0;padding-left:22px;columns:2 240px;font-size:17px;font-weight:600;line-height:1.9}footer a{color:inherit}footer p{margin-top:16px;max-width:66ch}footer h3{font-size:21px;margin-top:26px}
+
+.arac a{display:flex;align-items:center;min-height:44px;color:var(--on);font-weight:600}
